@@ -214,7 +214,7 @@ static int sfdp_fill_flash(struct flashchip *chip, uint8_t *buf, uint16_t len)
 	if (total_size > (1 << 24)) {
 		msg_cdbg("Flash chip size is bigger than what 3-Byte addressing "
 			 "can access.\n");
-		return 1;
+		//return 1;
 	}
 
 	if (opcode_4k_erase != 0xFF)
@@ -473,6 +473,7 @@ int probe_spi_sfdp(struct flashctx *flash)
 					 "parameter table is wrong (%d B), "
 					 "skipping it.\n", len);
 			} else if (sfdp_fill_flash(flash->chip, tbuf, len) == 0) {
+				msg_cdbg("Error while parsing JEDEC flash parameter table\n");
 				ret = 1;
 			}
 		} else {
